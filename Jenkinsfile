@@ -5,7 +5,7 @@ pipeline{
   BRANCH_NAME = 'main'
   GIT_URL = 'https://github.com/boxiron/aws_cicd.git'
   IMAGE_TAG = 'Kserge2001/awscicd'
-  IMAGE_VERSION = ${BUILD_NUMBER}
+  IMAGE_VERSION = $"{BUILD_NUMBER}"
  }
 
  stages {
