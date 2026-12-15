@@ -1,15 +1,21 @@
 pipeline{
  agent any
 
+ environment{
+  BRANCH_NAME = 'main'
+  GIT_URL = 'https://github.com/boxiron/aws_cicd.git'
+ }
+
  stages {
   stage('git checkout'){
     steps{
-        git branch: 'main', url: 'https://github.com/boxiron/aws_cicd.git'
+        git branch: "${BRANCH_NAME}", url: "${GIT_URL}"
     }
   }
-  stage('test'){
+  stage('docker build'){
     steps{
-        sh 'echo test'
+        sh 'docker build -t aws_cicd .'
+        sh 'docker images'
     }
   }
  }
