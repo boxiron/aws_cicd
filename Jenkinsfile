@@ -4,6 +4,8 @@ pipeline{
  environment{
   BRANCH_NAME = 'main'
   GIT_URL = 'https://github.com/boxiron/aws_cicd.git'
+  IMAGE_TAG = 'Kserge2001/awscicd'
+  IMAGE_VERSION = ${BUILD_NUMBER}
  }
 
  stages {
@@ -14,7 +16,7 @@ pipeline{
   }
   stage('docker build'){
     steps{
-        sh 'docker build -t aws_cicd .'
+        sh 'docker build -t "${IMAGE_TAG}:${IMAGE_VERSION}" .'
         sh 'docker images'
     }
   }
